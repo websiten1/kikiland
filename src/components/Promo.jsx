@@ -1,124 +1,191 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import { Tag, Phone } from 'lucide-react'
 
-function useCountdown(targetDate) {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-
+function useCountdown(target) {
+  const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 })
   useEffect(() => {
     const calc = () => {
-      const diff = targetDate - Date.now()
+      const diff = target - Date.now()
       if (diff <= 0) return
-      setTimeLeft({
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor((diff % 86400000) / 3600000),
-        minutes: Math.floor((diff % 3600000) / 60000),
-        seconds: Math.floor((diff % 60000) / 1000),
+      setT({
+        d: Math.floor(diff / 86400000),
+        h: Math.floor((diff % 86400000) / 3600000),
+        m: Math.floor((diff % 3600000) / 60000),
+        s: Math.floor((diff % 60000) / 1000),
       })
     }
     calc()
     const id = setInterval(calc, 1000)
     return () => clearInterval(id)
-  }, [targetDate])
-
-  return timeLeft
+  }, [target])
+  return t
 }
 
-function CountUnit({ value, label }) {
+function Unit({ v, label }) {
   return (
-    <div className="flex flex-col items-center">
-      <div
-        className="w-16 h-16 md:w-20 md:h-20 rounded-sm flex items-center justify-center mb-2 border"
-        style={{ background: 'rgba(212,175,55,0.1)', borderColor: 'rgba(212,175,55,0.3)' }}
-      >
-        <span className="font-mono font-bold text-2xl md:text-3xl" style={{ color: '#D4AF37' }}>
-          {String(value).padStart(2, '0')}
-        </span>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+      <div style={{
+        fontFamily: 'Space Mono, monospace',
+        fontSize: 'clamp(32px, 5vw, 56px)',
+        fontWeight: 700,
+        color: '#111111',
+        lineHeight: 1,
+        border: '0.5px solid #D0CBC3',
+        padding: '16px 24px',
+        minWidth: 80,
+        textAlign: 'center',
+      }}>
+        {String(v).padStart(2, '0')}
       </div>
-      <span className="text-xs text-gray-500 uppercase tracking-wider">{label}</span>
+      <span style={{
+        fontFamily: 'Space Mono, monospace',
+        fontSize: 8,
+        letterSpacing: '0.2em',
+        textTransform: 'uppercase',
+        color: '#7A7570',
+      }}>
+        {label}
+      </span>
     </div>
   )
 }
 
 export default function Promo() {
   const { ref, inView } = useInView(0.2)
-  const endOfMay = new Date('2026-05-31T23:59:59')
-  const countdown = useCountdown(endOfMay)
+  const { d, h, m, s } = useCountdown(new Date('2026-05-31T23:59:59'))
 
   return (
-    <section id="promotii" ref={ref} className="section-padding relative overflow-hidden">
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(135deg, #1a1a1a 0%, #1e2433 50%, #1a1a1a 100%)',
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 50%, rgba(14,165,233,0.06) 0%, transparent 70%)',
-        }}
-      />
+    <section
+      ref={ref}
+      id="promotii"
+      style={{ background: '#E8E2D9', position: 'relative', overflow: 'hidden' }}
+      className="section-pad"
+    >
+      <span
+        className="ghost-num ghost-pulse"
+        style={{ fontSize: 'clamp(200px, 28vw, 400px)', bottom: -60, right: -40 }}
+      >
+        15
+      </span>
 
-      <div className="container-max relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
-        >
-          <div
-            className="rounded-sm p-10 md:p-16 text-center border border-glow"
-            style={{
-              background: 'rgba(212,175,55,0.03)',
-              borderColor: 'rgba(212,175,55,0.3)',
-            }}
+      <div className="construction-line" style={{ top: '50%', left: 0, right: 0, height: '0.5px' }} />
+
+      <div className="wrap">
+        <div className="promo-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
-              style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)' }}
-            >
-              <Tag size={14} style={{ color: '#D4AF37' }} />
-              <span className="font-mono text-xs tracking-widest uppercase" style={{ color: '#D4AF37' }}>
-                Promotia Lunii Mai 2026
-              </span>
-            </div>
+            <span className="eyebrow" style={{ marginBottom: 24 }}>LIMITED TIME OFFER</span>
 
-            <h2 className="font-display font-bold text-3xl md:text-5xl text-white mb-4 leading-tight">
-              Reducere{' '}
-              <span className="shimmer-text">15%</span>
-              {' '}la<br />
-              Vopsitoria Auto
+            <h2 style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: 'clamp(36px, 5vw, 64px)',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '-0.02em',
+              color: '#111111',
+              lineHeight: 1,
+              marginBottom: 24,
+            }}>
+              PROMOTIA<br />LUNII MAI
             </h2>
 
-            <p className="text-gray-400 text-lg mb-4 max-w-xl mx-auto">
-              Profita de oferta noastra limitata si beneficiaza de o vopsitorie de calitate premium la un pret special.
-            </p>
-            <p className="text-gray-600 text-sm mb-12">
-              *Oferta valabila pentru lucrari programate in luna mai 2026.
-            </p>
-
-            <div className="flex justify-center items-center gap-4 md:gap-8 mb-12">
-              <CountUnit value={countdown.days} label="Zile" />
-              <div className="text-2xl font-bold mb-6" style={{ color: '#D4AF37' }}>:</div>
-              <CountUnit value={countdown.hours} label="Ore" />
-              <div className="text-2xl font-bold mb-6" style={{ color: '#D4AF37' }}>:</div>
-              <CountUnit value={countdown.minutes} label="Minute" />
-              <div className="text-2xl font-bold mb-6" style={{ color: '#D4AF37' }}>:</div>
-              <CountUnit value={countdown.seconds} label="Secunde" />
+            <div style={{
+              fontFamily: 'Space Mono, monospace',
+              fontSize: 'clamp(64px, 10vw, 100px)',
+              fontWeight: 700,
+              color: '#E63329',
+              lineHeight: 1,
+              marginBottom: 8,
+            }}>
+              15%
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="tel:+40751600001" className="btn-gold flex items-center justify-center gap-2">
-                <Phone size={16} />
-                Suna Acum
+            <p style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: 18,
+              fontWeight: 400,
+              color: '#7A7570',
+              marginBottom: 40,
+              lineHeight: 1.5,
+            }}>
+              Reducere la Vopsitoria Auto.<br />
+              <span style={{ fontSize: 13 }}>Valabila pentru lucrari programate in luna mai 2026.</span>
+            </p>
+
+            <div style={{ display: 'flex', gap: 12 }}>
+              <a href="tel:+40751600001" className="btn-red">
+                SUNA ACUM
               </a>
-              <a href="#contact" className="btn-outline">
-                Solicita Programare
+              <a href="#contact" className="btn-ghost">
+                PROGRAMARE ONLINE
               </a>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <div style={{
+              fontFamily: 'Space Mono, monospace',
+              fontSize: 9,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: '#E63329',
+              marginBottom: 32,
+            }}>
+              OFERTA EXPIRA IN:
+            </div>
+
+            <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+              <Unit v={d} label="ZILE" />
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 40,
+                color: '#D0CBC3',
+                paddingTop: 16,
+              }}>:</div>
+              <Unit v={h} label="ORE" />
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 40,
+                color: '#D0CBC3',
+                paddingTop: 16,
+              }}>:</div>
+              <Unit v={m} label="MINUTE" />
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 40,
+                color: '#D0CBC3',
+                paddingTop: 16,
+              }}>:</div>
+              <Unit v={s} label="SECUNDE" />
+            </div>
+
+            <div style={{
+              marginTop: 48,
+              padding: '24px',
+              border: '0.5px solid #D0CBC3',
+              borderLeft: '3px solid #E63329',
+            }}>
+              <p style={{
+                fontFamily: 'Space Grotesk, sans-serif',
+                fontSize: 13,
+                color: '#7A7570',
+                lineHeight: 1.7,
+              }}>
+                Oferta se aplica lucrarilor de vopsitorie completa sau partiala.
+                Nu se cumuleaza cu alte reduceri. Programarile se fac telefonic sau
+                prin formularul de contact.
+              </p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

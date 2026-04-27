@@ -1,260 +1,287 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import { Phone, Mail, Clock, MapPin, Send, CheckCircle2 } from 'lucide-react'
 
-const contactInfo = [
-  {
-    icon: Phone,
-    label: 'Telefon',
-    value: '+40 751 600 001',
-    href: 'tel:+40751600001',
-    accent: '#0EA5E9',
-  },
-  {
-    icon: Mail,
-    label: 'Email',
-    value: 'kikilandauto@gmail.com',
-    href: 'mailto:kikilandauto@gmail.com',
-    accent: '#D4AF37',
-  },
-  {
-    icon: Clock,
-    label: 'Program',
-    value: 'Luni–Vineri: 8:30–17:00',
-    href: null,
-    accent: '#D4AF37',
-  },
-  {
-    icon: MapPin,
-    label: 'Locatie',
-    value: 'Iasi, Romania',
-    href: 'https://maps.google.com/?q=Iasi,Romania',
-    accent: '#0EA5E9',
-  },
+const info = [
+  { label: 'TELEFON',  value: '+40-751600001',        href: 'tel:+40751600001' },
+  { label: 'EMAIL',    value: 'kikilandauto@gmail.com', href: 'mailto:kikilandauto@gmail.com' },
+  { label: 'LOCATIE',  value: 'Iasi, Romania',          href: null },
+  { label: 'PROGRAM',  value: 'LUN-VIN 8:30-17:00',    href: null },
 ]
 
-function InputField({ label, id, type = 'text', ...props }) {
+function Field({ label, id, type = 'text', as = 'input', options, ...rest }) {
+  const shared = {
+    id,
+    style: {
+      width: '100%',
+      padding: '14px 16px',
+      background: '#FFFFFF',
+      border: '0.5px solid #D0CBC3',
+      fontFamily: 'Space Grotesk, sans-serif',
+      fontSize: 14,
+      color: '#111111',
+      outline: 'none',
+      transition: 'border-top 150ms',
+      display: 'block',
+      resize: 'none',
+      appearance: 'none',
+    },
+    onFocus: e => { e.target.style.borderTop = '2px solid #E63329' },
+    onBlur:  e => { e.target.style.borderTop = '0.5px solid #D0CBC3' },
+    ...rest,
+  }
+
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-xs text-gray-500 uppercase tracking-wider font-medium">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <label
+        htmlFor={id}
+        style={{
+          fontFamily: 'Space Mono, monospace',
+          fontSize: 8,
+          fontWeight: 400,
+          letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          color: '#E63329',
+        }}
+      >
         {label}
       </label>
-      <input
-        id={id}
-        type={type}
-        className="w-full px-4 py-3 rounded-sm text-sm text-white placeholder-gray-600
-          focus:outline-none transition-all duration-300"
-        style={{
-          background: '#222',
-          border: '1px solid #2a2a2a',
-        }}
-        onFocus={e => { e.target.style.borderColor = 'rgba(212,175,55,0.5)' }}
-        onBlur={e => { e.target.style.borderColor = '#2a2a2a' }}
-        {...props}
-      />
+      {as === 'textarea' ? (
+        <textarea {...shared} rows={5} />
+      ) : as === 'select' ? (
+        <select {...shared}>
+          <option value="">Selecteaza...</option>
+          {options.map(o => <option key={o}>{o}</option>)}
+        </select>
+      ) : (
+        <input type={type} {...shared} />
+      )}
     </div>
   )
 }
 
 export default function Contact() {
-  const { ref, inView } = useInView(0.15)
+  const { ref, inView } = useInView(0.12)
   const [sent, setSent] = useState(false)
-  const [form, setForm] = useState({ name: '', phone: '', email: '', service: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', message: '' })
 
-  const handleChange = e => setForm(f => ({ ...f, [e.target.id]: e.target.value }))
-
-  const handleSubmit = e => {
-    e.preventDefault()
-    setSent(true)
-  }
+  const ch = e => setForm(f => ({ ...f, [e.target.id]: e.target.value }))
+  const submit = e => { e.preventDefault(); setSent(true) }
 
   return (
     <section
       id="contact"
       ref={ref}
-      className="section-padding"
-      style={{ background: '#141414' }}
+      style={{ background: '#FFFFFF', position: 'relative', overflow: 'hidden' }}
+      className="section-pad"
     >
-      <div className="container-max">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12" style={{ background: '#D4AF37' }} />
-            <span className="font-mono text-xs tracking-[0.4em] uppercase" style={{ color: '#D4AF37' }}>
-              Vorbeste cu Noi
-            </span>
-            <div className="h-px w-12" style={{ background: '#D4AF37' }} />
-          </div>
+      <div className="construction-line" style={{ top: '40%', left: 0, right: 0, height: '0.5px' }} />
+      <div className="construction-line" style={{ top: 0, bottom: 0, left: '50%', width: '0.5px' }} />
 
-          <h2 className="section-title text-white mb-4">
-            Contacteaza-ne <span className="gold-gradient">Astazi</span>
+      <div className="wrap">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.5 }}
+          style={{ marginBottom: 72 }}
+        >
+          <span className="eyebrow" style={{ marginBottom: 20 }}>GET IN TOUCH</span>
+          <h2 className="section-title" style={{ color: '#111111' }}>
+            CONTACTEAZA-NE
           </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            Iti raspundem rapid si iti facem o programare la cea mai convenabila ora.
-          </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        <div className="contact-main-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
+          {/* left — info */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="contact-left-pad"
+            style={{ paddingRight: 80, borderRight: '0.5px solid #D0CBC3' }}
           >
-            <h3 className="font-display font-semibold text-2xl text-white mb-8">
-              Informatii de Contact
-            </h3>
-
-            <div className="space-y-6 mb-12">
-              {contactInfo.map(({ icon: Icon, label, value, href, accent }) => (
-                <div key={label} className="flex items-center gap-5">
-                  <div
-                    className="w-12 h-12 rounded-sm flex items-center justify-center flex-shrink-0"
-                    style={{ background: accent + '15' }}
-                  >
-                    <Icon size={20} style={{ color: accent }} />
+            <div className="contact-info-grid" style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              borderTop: '0.5px solid #D0CBC3',
+              borderLeft: '0.5px solid #D0CBC3',
+              marginBottom: 56,
+            }}>
+              {info.map(({ label, value, href }, i) => (
+                <div
+                  key={label}
+                  style={{
+                    padding: '28px 24px',
+                    borderRight: '0.5px solid #D0CBC3',
+                    borderBottom: '0.5px solid #D0CBC3',
+                  }}
+                >
+                  <div style={{
+                    fontFamily: 'Space Mono, monospace',
+                    fontSize: 8,
+                    letterSpacing: '0.25em',
+                    textTransform: 'uppercase',
+                    color: '#E63329',
+                    marginBottom: 10,
+                  }}>
+                    {label}
                   </div>
-                  <div>
-                    <p className="text-xs text-gray-600 uppercase tracking-wider mb-1">{label}</p>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="text-gray-200 hover:text-white transition-colors font-medium"
-                        target={href.startsWith('http') ? '_blank' : undefined}
-                        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="text-gray-200 font-medium">{value}</p>
-                    )}
-                  </div>
+                  {href ? (
+                    <a
+                      href={href}
+                      style={{
+                        fontFamily: 'Space Grotesk, sans-serif',
+                        fontSize: i === 0 ? 16 : 13,
+                        fontWeight: i === 0 ? 600 : 400,
+                        color: '#111111',
+                        textDecoration: 'none',
+                        wordBreak: 'break-all',
+                        transition: 'color 150ms',
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.color = '#E63329' }}
+                      onMouseLeave={e => { e.currentTarget.style.color = '#111111' }}
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <span style={{
+                      fontFamily: 'Space Grotesk, sans-serif',
+                      fontSize: 13,
+                      fontWeight: 400,
+                      color: '#111111',
+                    }}>
+                      {value}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
 
-            <div
-              className="rounded-sm p-6"
-              style={{ background: 'rgba(212,175,55,0.05)', border: '1px solid rgba(212,175,55,0.2)' }}
-            >
-              <p className="text-sm text-gray-400 leading-relaxed">
-                <span style={{ color: '#D4AF37' }} className="font-semibold">Programarile urgente</span> se pot face
-                telefonic direct. Pentru lucrari complexe, recomandam o vizita de evaluare gratuita la sediul nostru
-                din Iasi.
+            <div style={{
+              padding: '28px 24px',
+              background: '#F5F2EE',
+              border: '0.5px solid #D0CBC3',
+              borderLeft: '3px solid #E63329',
+            }}>
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 8,
+                letterSpacing: '0.25em',
+                textTransform: 'uppercase',
+                color: '#E63329',
+                marginBottom: 12,
+              }}>
+                NOTA
+              </div>
+              <p style={{
+                fontFamily: 'Space Grotesk, sans-serif',
+                fontSize: 13,
+                color: '#7A7570',
+                lineHeight: 1.7,
+              }}>
+                Programarile urgente se fac telefonic. Pentru lucrari complexe
+                recomandam o vizita de evaluare gratuita la sediul nostru din Iasi.
               </p>
             </div>
           </motion.div>
 
+          {/* right — form */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="contact-right-pad"
+            style={{ paddingLeft: 80 }}
           >
             {sent ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="card-dark rounded-sm p-12 text-center flex flex-col items-center gap-6"
-              >
-                <CheckCircle2 size={64} style={{ color: '#D4AF37' }} />
-                <div>
-                  <h3 className="font-display text-2xl text-white mb-2">Mesaj trimis!</h3>
-                  <p className="text-gray-500">Te vom contacta in cel mai scurt timp posibil.</p>
+              <div style={{
+                border: '0.5px solid #D0CBC3',
+                borderTop: '3px solid #E63329',
+                padding: '64px 40px',
+                textAlign: 'center',
+              }}>
+                <div style={{
+                  fontFamily: 'Space Mono, monospace',
+                  fontSize: 11,
+                  letterSpacing: '0.2em',
+                  color: '#E63329',
+                  marginBottom: 20,
+                  textTransform: 'uppercase',
+                }}>
+                  MESAJ TRIMIS
                 </div>
-                <button
-                  onClick={() => setSent(false)}
-                  className="btn-outline text-xs"
-                >
-                  Trimite alt mesaj
+                <p style={{
+                  fontFamily: 'Space Grotesk, sans-serif',
+                  fontSize: 16,
+                  color: '#7A7570',
+                  marginBottom: 32,
+                  lineHeight: 1.6,
+                }}>
+                  Iti multumim. Te vom contacta in cel mai scurt timp.
+                </p>
+                <button onClick={() => setSent(false)} className="btn-ghost">
+                  TRIMITE ALT MESAJ
                 </button>
-              </motion.div>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="card-dark rounded-sm p-8 space-y-5">
-                <div className="grid grid-cols-2 gap-5">
-                  <InputField
-                    label="Nume Complet"
+              <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                  <Field
+                    label="NUME COMPLET"
                     id="name"
                     placeholder="Ion Popescu"
                     value={form.name}
-                    onChange={handleChange}
+                    onChange={ch}
                     required
                   />
-                  <InputField
-                    label="Telefon"
+                  <Field
+                    label="TELEFON"
                     id="phone"
                     type="tel"
                     placeholder="+40 7xx xxx xxx"
                     value={form.phone}
-                    onChange={handleChange}
+                    onChange={ch}
                     required
                   />
                 </div>
 
-                <InputField
-                  label="Email"
+                <Field
+                  label="EMAIL"
                   id="email"
                   type="email"
                   placeholder="email@exemplu.ro"
                   value={form.email}
-                  onChange={handleChange}
+                  onChange={ch}
                 />
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="service" className="text-xs text-gray-500 uppercase tracking-wider font-medium">
-                    Serviciu Dorit
-                  </label>
-                  <select
-                    id="service"
-                    value={form.service}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-sm text-sm text-white
-                      focus:outline-none transition-all duration-300"
-                    style={{
-                      background: '#222',
-                      border: '1px solid #2a2a2a',
-                    }}
-                    onFocus={e => { e.target.style.borderColor = 'rgba(212,175,55,0.5)' }}
-                    onBlur={e => { e.target.style.borderColor = '#2a2a2a' }}
-                  >
-                    <option value="">Selecteaza un serviciu</option>
-                    <option>Mecanica Auto</option>
-                    <option>Tinichigerie</option>
-                    <option>Vopsitorie Auto</option>
-                    <option>Diagnoza Computerizata</option>
-                    <option>Incarcare Freon A/C</option>
-                    <option>Consultanta Daune Auto</option>
-                    <option>Alta solicitare</option>
-                  </select>
-                </div>
+                <Field
+                  label="SERVICIU DORIT"
+                  id="service"
+                  as="select"
+                  value={form.service}
+                  onChange={ch}
+                  options={[
+                    'Mecanica Auto',
+                    'Tinichigerie',
+                    'Vopsitorie Auto',
+                    'Diagnoza Computerizata',
+                    'Incarcare Freon A/C',
+                    'Consultanta Daune Auto',
+                    'Alta solicitare',
+                  ]}
+                />
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="message" className="text-xs text-gray-500 uppercase tracking-wider font-medium">
-                    Mesaj
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    placeholder="Descrie problema sau intrebarea ta..."
-                    value={form.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-sm text-sm text-white placeholder-gray-600
-                      focus:outline-none transition-all duration-300 resize-none"
-                    style={{
-                      background: '#222',
-                      border: '1px solid #2a2a2a',
-                    }}
-                    onFocus={e => { e.target.style.borderColor = 'rgba(212,175,55,0.5)' }}
-                    onBlur={e => { e.target.style.borderColor = '#2a2a2a' }}
-                  />
-                </div>
+                <Field
+                  label="MESAJ"
+                  id="message"
+                  as="textarea"
+                  placeholder="Descrie problema sau solicitarea ta..."
+                  value={form.message}
+                  onChange={ch}
+                />
 
-                <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
-                  <Send size={16} />
-                  Trimite Mesajul
+                <button type="submit" className="btn-red" style={{ alignSelf: 'flex-start' }}>
+                  TRIMITE MESAJ →
                 </button>
               </form>
             )}

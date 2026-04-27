@@ -7,53 +7,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: {
-          DEFAULT: '#D4AF37',
-          light: '#E8CC6A',
-          dark: '#B8941F',
-        },
-        electric: {
-          DEFAULT: '#0EA5E9',
-          dark: '#0284C7',
-        },
-        dark: {
-          DEFAULT: '#1a1a1a',
-          card: '#222222',
-          section: '#141414',
-          border: '#2a2a2a',
-        },
+        red:    { DEFAULT: '#E63329' },
+        ink:    { DEFAULT: '#111111' },
+        white:  { DEFAULT: '#FFFFFF' },
+        taupe:  { DEFAULT: '#C4B49A' },
+        offwhite: { DEFAULT: '#F5F2EE' },
+        mid:    { DEFAULT: '#E8E2D9' },
+        border: { DEFAULT: '#D0CBC3' },
+        muted:  { DEFAULT: '#7A7570' },
       },
       fontFamily: {
-        display: ['Playfair Display', 'serif'],
-        body: ['Inter', 'sans-serif'],
-        mono: ['Roboto Mono', 'monospace'],
+        grotesk: ['Space Grotesk', 'sans-serif'],
+        mono:    ['Space Mono', 'monospace'],
       },
-      animation: {
-        'gradient-shift': 'gradientShift 8s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
-        'line-draw': 'lineDraw 1.5s ease forwards',
+      fontSize: {
+        '10': '10px',
+        '8':  '8px',
       },
-      keyframes: {
-        gradientShift: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 15px rgba(14,165,233,0.4)' },
-          '50%': { boxShadow: '0 0 35px rgba(14,165,233,0.8)' },
-        },
-        lineDraw: {
-          '0%': { width: '0%' },
-          '100%': { width: '100%' },
-        },
+      borderWidth: {
+        '0.5': '0.5px',
+        '3':   '3px',
       },
-      backgroundSize: {
-        '300%': '300%',
+      borderRadius: {
+        DEFAULT: '0',
+        sm: '0',
+        md: '0',
+        lg: '0',
+        xl: '0',
+        '2xl': '0',
+        full: '0',
       },
     },
   },

@@ -1,182 +1,203 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react'
 
 const testimonials = [
   {
-    name: 'Alexandru Munteanu',
-    role: 'Client fidel — 5 ani',
-    text: 'Am venit la KIKI LAND AUTO dupa un accident minor si am ramas placut surprins de profesionalismul echipei. Masina arata ca noua, au gestionat tot cu asigurarea si am primit-o in termenul promis. Recomand cu toata increderea!',
+    text: 'Am venit la KIKI LAND AUTO dupa un accident minor si am ramas placut surprins de profesionalismul echipei. Masina arata ca noua, au gestionat tot cu asigurarea si am primit-o in termenul promis.',
+    name: 'ALEXANDRU MUNTEANU',
+    role: 'CLIENT FIDEL — 5 ANI',
     rating: 5,
+    ghost: '01',
   },
   {
-    name: 'Maria Costescu',
-    role: 'Client — BMW Seria 3',
-    text: 'Servicii excelente! Am venit pentru vopsitorie si rezultatul a depasit asteptarile mele. Culorile potrivite perfect, finisaj impecabil. Pretul a fost corect si echipa foarte amabila. Voi reveni cu siguranta.',
+    text: 'Servicii excelente! Am venit pentru vopsitorie si rezultatul a depasit asteptarile mele. Culorile potrivite perfect, finisaj impecabil. Pretul a fost corect si echipa foarte amabila.',
+    name: 'MARIA COSTESCU',
+    role: 'CLIENT — BMW SERIA 3',
     rating: 5,
+    ghost: '02',
   },
   {
-    name: 'Bogdan Iftimie',
-    role: 'Client — Mercedes-Benz',
-    text: 'M-am adresat lor pentru o diagnoza computerizata complexa. Au identificat problema rapid, au explicat clar ce trebuie facut si au rezolvat totul cu profesionalism. Un service in care poti sa ai incredere, chiar si pentru masini premium.',
+    text: 'M-am adresat lor pentru o diagnoza computerizata complexa. Au identificat problema rapid, au explicat clar ce trebuie facut si au rezolvat totul. Un service de incredere, chiar si pentru masini premium.',
+    name: 'BOGDAN IFTIMIE',
+    role: 'CLIENT — MERCEDES-BENZ',
     rating: 5,
+    ghost: '03',
   },
   {
-    name: 'Cristina Popa',
-    role: 'Client — Volkswagen Golf',
-    text: 'Dupa ce am incercat mai multe service-uri din Iasi, am ajuns la KIKI LAND AUTO si nu am mai plecat. Calitate, onestitate si rapiditate — ce iti trebuie mai mult? Recomand tuturor prietenilor mei.',
+    text: 'Dupa ce am incercat mai multe service-uri din Iasi, am ajuns la KIKI LAND AUTO si nu am mai plecat. Calitate, onestitate si rapiditate — exact ce iti trebuie.',
+    name: 'CRISTINA POPA',
+    role: 'CLIENT — VOLKSWAGEN GOLF',
     rating: 5,
+    ghost: '04',
   },
   {
-    name: 'Radu Stancu',
-    role: 'Client — Audi A4',
     text: 'Am beneficiat de masina de schimb in timp ce masina mea era in reparatie. Comunicare excelenta pe toata perioada, fara surprize neplacute. Exact asa arata un service profesionist.',
+    name: 'RADU STANCU',
+    role: 'CLIENT — AUDI A4',
     rating: 5,
+    ghost: '05',
   },
 ]
 
-function Stars({ count }) {
+function TestimonialCard({ t, active }) {
   return (
-    <div className="flex gap-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          size={14}
-          fill={i < count ? '#D4AF37' : 'none'}
-          style={{ color: i < count ? '#D4AF37' : '#444' }}
-        />
-      ))}
+    <div
+      style={{
+        background: '#FFFFFF',
+        border: '0.5px solid #D0CBC3',
+        borderTop: active ? '3px solid #E63329' : '3px solid transparent',
+        padding: '36px 32px',
+        position: 'relative',
+        overflow: 'hidden',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        transition: 'border-top 200ms',
+      }}
+    >
+      <span
+        className="ghost-num ghost-pulse"
+        style={{ fontSize: 140, bottom: -20, right: -10 }}
+      >
+        {t.ghost}
+      </span>
+
+      <div style={{
+        fontFamily: 'Space Mono, monospace',
+        fontSize: 12,
+        color: '#E63329',
+        letterSpacing: '0.1em',
+        marginBottom: 24,
+      }}>
+        {'★'.repeat(t.rating)}
+      </div>
+
+      <p style={{
+        fontFamily: 'Space Grotesk, sans-serif',
+        fontSize: 15,
+        fontWeight: 400,
+        fontStyle: 'italic',
+        color: '#111111',
+        lineHeight: 1.75,
+        flexGrow: 1,
+        marginBottom: 32,
+      }}>
+        "{t.text}"
+      </p>
+
+      <div className="divider" style={{ marginBottom: 20 }} />
+
+      <div>
+        <div style={{
+          fontFamily: 'Space Grotesk, sans-serif',
+          fontSize: 13,
+          fontWeight: 600,
+          color: '#111111',
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+          marginBottom: 4,
+        }}>
+          {t.name}
+        </div>
+        <div style={{
+          fontFamily: 'Space Mono, monospace',
+          fontSize: 8,
+          color: '#7A7570',
+          letterSpacing: '0.2em',
+          textTransform: 'uppercase',
+        }}>
+          {t.role}
+        </div>
+      </div>
     </div>
   )
 }
 
 export default function Testimonials() {
-  const { ref, inView } = useInView(0.2)
-  const [current, setCurrent] = useState(0)
+  const { ref, inView } = useInView(0.1)
+  const [page, setPage] = useState(0)
+  const total = Math.ceil(testimonials.length / 3)
 
-  const prev = () => setCurrent(c => (c - 1 + testimonials.length) % testimonials.length)
-  const next = () => setCurrent(c => (c + 1) % testimonials.length)
-
-  const visible = [
-    testimonials[(current) % testimonials.length],
-    testimonials[(current + 1) % testimonials.length],
-    testimonials[(current + 2) % testimonials.length],
-  ]
+  const visible = testimonials.slice(page * 3, page * 3 + 3)
 
   return (
-    <section id="testimoniale" ref={ref} className="section-padding mesh-bg">
-      <div className="container-max">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12" style={{ background: '#D4AF37' }} />
-            <span className="font-mono text-xs tracking-[0.4em] uppercase" style={{ color: '#D4AF37' }}>
-              Clientii Nostri
-            </span>
-            <div className="h-px w-12" style={{ background: '#D4AF37' }} />
-          </div>
+    <section
+      id="testimoniale"
+      ref={ref}
+      style={{ background: '#F5F2EE', position: 'relative', overflow: 'hidden' }}
+      className="section-pad"
+    >
+      <div className="construction-line" style={{ top: 0, bottom: 0, left: '33.333%', width: '0.5px' }} />
+      <div className="construction-line" style={{ top: 0, bottom: 0, left: '66.666%', width: '0.5px' }} />
 
-          <h2 className="section-title text-white mb-4">
-            Ce Spun <span className="gold-gradient">Clientii</span>
-          </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            Increderea clientilor este cea mai valoroasa confirmare a calitatii serviciilor noastre.
-          </p>
-        </motion.div>
-
-        <div className="hidden lg:grid grid-cols-3 gap-6 mb-10">
-          {visible.map((t, i) => (
-            <motion.div
-              key={`${current}-${i}`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="card-dark rounded-sm p-8 flex flex-col relative"
-              style={{ borderColor: i === 0 ? 'rgba(212,175,55,0.3)' : 'rgba(42,42,42,1)' }}
-            >
-              <Quote size={32} className="mb-6 opacity-20" style={{ color: '#D4AF37' }} />
-              <p className="text-gray-400 leading-relaxed mb-8 flex-1 text-sm italic">
-                "{t.text}"
-              </p>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-white text-sm">{t.name}</p>
-                  <p className="text-xs text-gray-600 mt-0.5">{t.role}</p>
-                </div>
-                <Stars count={t.rating} />
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="lg:hidden mb-10">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.4 }}
-              className="card-dark rounded-sm p-8"
-              style={{ borderColor: 'rgba(212,175,55,0.3)' }}
-            >
-              <Quote size={32} className="mb-6 opacity-20" style={{ color: '#D4AF37' }} />
-              <p className="text-gray-400 leading-relaxed mb-8 italic text-sm">
-                "{testimonials[current].text}"
-              </p>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-semibold text-white text-sm">{testimonials[current].name}</p>
-                  <p className="text-xs text-gray-600 mt-0.5">{testimonials[current].role}</p>
-                </div>
-                <Stars count={testimonials[current].rating} />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="flex items-center justify-center gap-4">
-          <button
-            onClick={prev}
-            className="w-10 h-10 rounded-sm flex items-center justify-center transition-all duration-300
-              border text-gray-400 hover:text-white"
-            style={{ borderColor: 'rgba(212,175,55,0.3)' }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.1)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
+      <div className="wrap">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 64 }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5 }}
           >
-            <ChevronLeft size={18} />
-          </button>
+            <span className="eyebrow" style={{ marginBottom: 20 }}>SATISFIED CLIENTS</span>
+            <h2 className="section-title" style={{ color: '#111111' }}>
+              MARTURII<br />CLIENTI
+            </h2>
+          </motion.div>
 
-          <div className="flex gap-2">
-            {testimonials.map((_, i) => (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            style={{ display: 'flex', gap: 0, alignSelf: 'flex-end' }}
+          >
+            {Array.from({ length: total }).map((_, i) => (
               <button
                 key={i}
-                onClick={() => setCurrent(i)}
-                className="h-1 rounded-full transition-all duration-300"
+                onClick={() => setPage(i)}
                 style={{
-                  width: i === current ? '2rem' : '0.5rem',
-                  background: i === current ? '#D4AF37' : 'rgba(212,175,55,0.3)',
+                  width: 40,
+                  height: 40,
+                  background: i === page ? '#111111' : 'transparent',
+                  border: '0.5px solid #D0CBC3',
+                  borderLeft: i > 0 ? 'none' : '0.5px solid #D0CBC3',
+                  fontFamily: 'Space Mono, monospace',
+                  fontSize: 11,
+                  color: i === page ? '#FFFFFF' : '#7A7570',
+                  cursor: 'pointer',
+                  transition: 'background 200ms, color 200ms',
                 }}
-              />
+              >
+                {String(i + 1).padStart(2, '0')}
+              </button>
             ))}
-          </div>
-
-          <button
-            onClick={next}
-            className="w-10 h-10 rounded-sm flex items-center justify-center transition-all duration-300
-              border text-gray-400 hover:text-white"
-            style={{ borderColor: 'rgba(212,175,55,0.3)' }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'rgba(212,175,55,0.1)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
-          >
-            <ChevronRight size={18} />
-          </button>
+          </motion.div>
         </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={page}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="testimonials-card-grid"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: 0,
+              border: '0.5px solid #D0CBC3',
+            }}
+          >
+            {visible.map((t, i) => (
+              <div
+                key={t.name}
+                style={{ borderRight: i < 2 ? '0.5px solid #D0CBC3' : 'none' }}
+              >
+                <TestimonialCard t={t} active={i === 0} />
+              </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )

@@ -1,173 +1,142 @@
-import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown, Shield, Clock, Award } from 'lucide-react'
 
-const GeometricLines = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    <svg className="absolute top-0 right-0 w-1/2 h-full opacity-10" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D4AF37" stopOpacity="0" />
-          <stop offset="50%" stopColor="#D4AF37" stopOpacity="1" />
-          <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <motion.line
-        x1="600" y1="0" x2="200" y2="800"
-        stroke="url(#lineGrad)" strokeWidth="1"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-        transition={{ duration: 2, delay: 0.5 }}
-      />
-      <motion.line
-        x1="500" y1="0" x2="100" y2="800"
-        stroke="url(#lineGrad)" strokeWidth="0.5"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-        transition={{ duration: 2, delay: 0.8 }}
-      />
-      <motion.line
-        x1="450" y1="0" x2="0" y2="600"
-        stroke="url(#lineGrad)" strokeWidth="0.3"
-        initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
-        transition={{ duration: 2, delay: 1.1 }}
-      />
-      <motion.circle
-        cx="500" cy="150" r="80"
-        fill="none" stroke="#0EA5E9" strokeWidth="0.5"
-        initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 0.3 }}
-        transition={{ duration: 1.5, delay: 1 }}
-      />
-      <motion.circle
-        cx="500" cy="150" r="120"
-        fill="none" stroke="#0EA5E9" strokeWidth="0.3"
-        initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 0.15 }}
-        transition={{ duration: 1.5, delay: 1.3 }}
-      />
-    </svg>
-    <div className="absolute bottom-0 left-0 w-full h-1/3"
-      style={{ background: 'linear-gradient(to top, #1a1a1a, transparent)' }}
-    />
-  </div>
-)
-
-const stats = [
-  { icon: Award, value: '20+', label: 'Ani Experienta' },
-  { icon: Shield, value: '5000+', label: 'Clienti Satisfacuti' },
-  { icon: Clock, value: '8:30-17:00', label: 'Program zilnic' },
-]
+const fade = (delay = 0) => ({
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: { duration: 0.6, delay },
+})
 
 export default function Hero() {
   return (
     <section
       id="acasa"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden noise-overlay"
       style={{
-        background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 40%, #1e2433 70%, #1a1a1a 100%)',
+        background: '#111111',
+        minHeight: '100vh',
+        paddingTop: 72,
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse at 60% 40%, rgba(14,165,233,0.08) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(212,175,55,0.06) 0%, transparent 50%)',
-        }}
-      />
+      {/* construction lines */}
+      <div className="construction-line" style={{ top: '30%', left: 0, right: 0, height: '0.5px' }} />
+      <div className="construction-line" style={{ top: '60%', left: 0, right: 0, height: '0.5px' }} />
+      <div className="construction-line" style={{ top: 0, bottom: 0, left: '33.333%', width: '0.5px' }} />
+      <div className="construction-line" style={{ top: 0, bottom: 0, left: '66.666%', width: '0.5px' }} />
 
-      <GeometricLines />
+      {/* red vertical accent */}
+      <div style={{
+        position: 'absolute',
+        top: '15%',
+        left: 80,
+        width: 3,
+        height: '40%',
+        background: '#E63329',
+      }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 pt-32 pb-20">
-        <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-3 mb-8"
-          >
-            <div className="h-px w-12" style={{ background: '#D4AF37' }} />
-            <span className="font-mono text-xs tracking-[0.4em] uppercase" style={{ color: '#D4AF37' }}>
-              Service Auto Premium — Iasi
+      {/* ghost number */}
+      <span
+        className="ghost-num-light ghost-pulse"
+        style={{ fontSize: 'clamp(180px, 22vw, 320px)', bottom: -40, right: -20, lineHeight: 1 }}
+      >
+        20
+      </span>
+
+      <div className="wrap section-pad" style={{ paddingTop: 120, minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{ maxWidth: 900 }}>
+          <motion.div {...fade(0.1)}>
+            <span className="eyebrow" style={{ color: '#E63329', marginBottom: 40 }}>
+              EXCELLENCE IN AUTOMOTIVE
             </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-display font-bold leading-[1.05] mb-6"
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)' }}
+            {...fade(0.25)}
+            style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: 'clamp(52px, 9vw, 120px)',
+              fontWeight: 700,
+              color: '#FFFFFF',
+              textTransform: 'uppercase',
+              letterSpacing: '-0.03em',
+              lineHeight: 0.95,
+              marginTop: 20,
+              marginBottom: 32,
+            }}
           >
-            <span className="block text-white">KIKI LAND</span>
-            <span className="block shimmer-text">AUTO</span>
+            KIKI<br />LAND<br />AUTO
           </motion.h1>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl text-gray-400 font-light leading-relaxed mb-4 max-w-2xl"
-          >
-            Excelenta in Service Auto
-          </motion.h2>
-
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-base md:text-lg text-gray-500 leading-relaxed mb-10 max-w-2xl"
+            {...fade(0.4)}
+            style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: 'clamp(16px, 2.2vw, 24px)',
+              fontWeight: 300,
+              color: '#C4B49A',
+              marginBottom: 48,
+              maxWidth: 520,
+              lineHeight: 1.5,
+            }}
           >
-            Expertise <span style={{ color: '#D4AF37' }}>20+ ani</span>. Tehnologie de ultima generatie.
-            Rezultate impecabile pentru masina ta.
+            20+ ani experienta. Tehnologie de ultima generatie. Profesionalism garantat.
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="flex flex-wrap gap-4 mb-20"
-          >
-            <a href="#contact" className="btn-primary">
-              Solicita Oferta
+          <motion.div {...fade(0.55)} style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <a href="#contact" className="btn-red">
+              SOLICITA OFERTA
             </a>
-            <a href="#servicii" className="btn-outline">
-              Serviciile Noastre
+            <a href="#servicii" className="btn-ghost-white">
+              SERVICIILE NOASTRE
             </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="grid grid-cols-3 gap-8 md:gap-16 max-w-2xl"
-          >
-            {stats.map(({ icon: Icon, value, label }) => (
-              <div key={label} className="flex flex-col">
-                <div className="flex items-center gap-2 mb-1">
-                  <Icon size={14} style={{ color: '#D4AF37' }} />
-                  <span
-                    className="font-display font-bold text-2xl md:text-3xl text-white"
-                  >
-                    {value}
-                  </span>
-                </div>
-                <span className="text-xs text-gray-500 uppercase tracking-wider">{label}</span>
-              </div>
-            ))}
           </motion.div>
         </div>
-      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs text-gray-600 tracking-widest uppercase">Scroll</span>
+        {/* bottom stats strip */}
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
+          {...fade(0.7)}
+          style={{
+            marginTop: 100,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            borderTop: '0.5px solid rgba(208,203,195,0.2)',
+            paddingTop: 40,
+          }}
         >
-          <ChevronDown size={20} className="text-gray-600" />
+          {[
+            { num: '20+', label: 'ANI EXPERIENTA' },
+            { num: '5K+', label: 'CLIENTI SATISFACUTI' },
+            { num: '6',   label: 'SERVICII SPECIALIZATE' },
+          ].map((s, i) => (
+            <div key={s.label} style={{
+              paddingRight: 32,
+              borderRight: i < 2 ? '0.5px solid rgba(208,203,195,0.2)' : 'none',
+              paddingLeft: i > 0 ? 32 : 0,
+            }}>
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 'clamp(28px, 4vw, 48px)',
+                fontWeight: 700,
+                color: '#E63329',
+                lineHeight: 1,
+                marginBottom: 8,
+              }}>
+                {s.num}
+              </div>
+              <div style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 9,
+                fontWeight: 400,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: '#7A7570',
+              }}>
+                {s.label}
+              </div>
+            </div>
+          ))}
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   )
 }

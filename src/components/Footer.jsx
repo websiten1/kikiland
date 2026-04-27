@@ -1,163 +1,246 @@
-import { motion } from 'framer-motion'
-import { Phone, Mail, Clock, MapPin, ExternalLink } from 'lucide-react'
-
-const quickLinks = [
-  { label: 'Acasa', href: '#acasa' },
-  { label: 'Despre Noi', href: '#despre' },
-  { label: 'Servicii', href: '#servicii' },
-  { label: 'Promotii', href: '#promotii' },
-  { label: 'Parteneri', href: '#parteneri' },
-  { label: 'Contact', href: '#contact' },
-]
+const navLinks = ['HOME', 'SERVICII', 'DESPRE', 'PROMOTII', 'PARTENERI', 'TESTIMONIALE', 'CONTACT']
+const hrefs    = ['#acasa', '#servicii', '#despre', '#promotii', '#parteneri', '#testimoniale', '#contact']
 
 const services = [
-  'Mecanica Auto',
-  'Tinichigerie',
-  'Vopsitorie Auto',
-  'Diagnoza Computerizata',
-  'Incarcare Freon A/C',
-  'Consultanta Daune',
+  'MECANICA AUTO',
+  'TINICHIGERIE',
+  'VOPSITORIE AUTO',
+  'DIAGNOZA COMPUTERIZATA',
+  'INCARCARE FREON A/C',
+  'CONSULTANTA DAUNE',
 ]
 
 export default function Footer() {
   return (
-    <footer
-      className="relative overflow-hidden"
-      style={{ background: '#0d0d0d', borderTop: '1px solid #1e1e1e' }}
-    >
-      <div
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg, transparent, #D4AF37, transparent)' }}
-      />
+    <footer style={{ background: '#111111', position: 'relative', overflow: 'hidden' }}>
+      {/* top red line */}
+      <div style={{ height: 3, background: '#E63329' }} />
 
-      <div className="max-w-7xl mx-auto px-4 md:px-8 pt-16 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
-          <div className="lg:col-span-1">
-            <div className="mb-6">
-              <span className="font-display text-2xl font-bold text-white tracking-widest block">
-                KIKI LAND
-              </span>
-              <span className="font-mono text-xs tracking-[0.5em] uppercase" style={{ color: '#D4AF37' }}>
-                AUTO
-              </span>
-            </div>
-            <p className="text-gray-600 text-sm leading-relaxed mb-6">
-              Service auto multimarca de incredere in Iasi. Profesionalism, calitate si experienta de 20+ ani.
+      {/* construction lines */}
+      <div style={{
+        position: 'absolute', top: 3, bottom: 0, left: '25%', width: '0.5px',
+        background: 'rgba(232,226,217,0.06)', pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', top: 3, bottom: 0, left: '50%', width: '0.5px',
+        background: 'rgba(232,226,217,0.06)', pointerEvents: 'none',
+      }} />
+      <div style={{
+        position: 'absolute', top: 3, bottom: 0, left: '75%', width: '0.5px',
+        background: 'rgba(232,226,217,0.06)', pointerEvents: 'none',
+      }} />
+
+      <div
+        className="wrap footer-wrap"
+        style={{ padding: '72px 80px 0' }}
+      >
+        <div className="footer-grid" style={{
+          display: 'grid',
+          gridTemplateColumns: '2fr 1fr 1fr 1fr',
+          gap: 64,
+          paddingBottom: 64,
+          borderBottom: '0.5px solid rgba(208,203,195,0.15)',
+        }}>
+          {/* brand */}
+          <div>
+            <a href="#acasa" style={{ textDecoration: 'none' }}>
+              <div style={{
+                fontFamily: 'Space Grotesk, sans-serif',
+                fontSize: 22,
+                fontWeight: 700,
+                color: '#FFFFFF',
+                letterSpacing: '-0.02em',
+                textTransform: 'uppercase',
+                marginBottom: 20,
+              }}>
+                KIKI LAND AUTO
+              </div>
+            </a>
+            <p style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: 13,
+              color: '#7A7570',
+              lineHeight: 1.75,
+              marginBottom: 32,
+              maxWidth: 280,
+            }}>
+              Service auto multimarca de incredere in Iasi. Profesionalism, calitate
+              si experienta de 20+ ani la standardele cele mai inalte.
             </p>
             <a
               href="tel:+40751600001"
-              className="inline-flex items-center gap-2 font-mono text-sm font-medium transition-colors"
-              style={{ color: '#D4AF37' }}
+              style={{
+                fontFamily: 'Space Mono, monospace',
+                fontSize: 14,
+                fontWeight: 700,
+                color: '#E63329',
+                textDecoration: 'none',
+                letterSpacing: '0.05em',
+              }}
             >
-              <Phone size={14} />
-              +40 751 600 001
+              +40-751600001
             </a>
           </div>
 
+          {/* nav */}
           <div>
-            <h4 className="font-semibold text-white text-sm uppercase tracking-wider mb-6">
-              Navigare Rapida
-            </h4>
-            <ul className="space-y-3">
-              {quickLinks.map(link => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-gray-600 hover:text-white text-sm transition-colors duration-200
-                      flex items-center gap-2 group"
-                  >
-                    <div
-                      className="w-1 h-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{ background: '#D4AF37' }}
-                    />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white text-sm uppercase tracking-wider mb-6">
-              Servicii
-            </h4>
-            <ul className="space-y-3">
-              {services.map(s => (
-                <li key={s}>
-                  <a
-                    href="#servicii"
-                    className="text-gray-600 hover:text-white text-sm transition-colors duration-200
-                      flex items-center gap-2 group"
-                  >
-                    <div
-                      className="w-1 h-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                      style={{ background: '#0EA5E9' }}
-                    />
-                    {s}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white text-sm uppercase tracking-wider mb-6">
-              Contact
-            </h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <Phone size={14} className="mt-0.5 flex-shrink-0" style={{ color: '#0EA5E9' }} />
-                <div>
-                  <a href="tel:+40751600001" className="text-gray-400 hover:text-white text-sm transition-colors">
-                    +40 751 600 001
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <Mail size={14} className="mt-0.5 flex-shrink-0" style={{ color: '#D4AF37' }} />
+            <div style={{
+              fontFamily: 'Space Mono, monospace',
+              fontSize: 8,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: '#E63329',
+              marginBottom: 24,
+            }}>
+              NAVIGARE
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {navLinks.map((l, i) => (
                 <a
-                  href="mailto:kikilandauto@gmail.com"
-                  className="text-gray-400 hover:text-white text-sm transition-colors break-all"
+                  key={l}
+                  href={hrefs[i]}
+                  style={{
+                    fontFamily: 'Space Grotesk, sans-serif',
+                    fontSize: 12,
+                    fontWeight: 500,
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    color: '#7A7570',
+                    textDecoration: 'none',
+                    transition: 'color 150ms',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.color = '#C4B49A' }}
+                  onMouseLeave={e => { e.currentTarget.style.color = '#7A7570' }}
                 >
-                  kikilandauto@gmail.com
+                  {l}
                 </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Clock size={14} className="mt-0.5 flex-shrink-0" style={{ color: '#D4AF37' }} />
-                <div>
-                  <p className="text-gray-400 text-sm">Luni–Vineri</p>
-                  <p className="text-gray-500 text-xs">8:30 – 17:00</p>
-                </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin size={14} className="mt-0.5 flex-shrink-0" style={{ color: '#0EA5E9' }} />
-                <p className="text-gray-400 text-sm">Iasi, Romania</p>
-              </li>
-            </ul>
+              ))}
+            </div>
+          </div>
 
-            <a
-              href="http://www.kikiland.ro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-6 text-sm transition-colors"
-              style={{ color: '#0EA5E9' }}
-            >
-              <ExternalLink size={13} />
-              www.kikiland.ro
-            </a>
+          {/* services */}
+          <div>
+            <div style={{
+              fontFamily: 'Space Mono, monospace',
+              fontSize: 8,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: '#E63329',
+              marginBottom: 24,
+            }}>
+              SERVICII
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {services.map(s => (
+                <a
+                  key={s}
+                  href="#servicii"
+                  style={{
+                    fontFamily: 'Space Grotesk, sans-serif',
+                    fontSize: 12,
+                    fontWeight: 500,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: '#7A7570',
+                    textDecoration: 'none',
+                    transition: 'color 150ms',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.color = '#C4B49A' }}
+                  onMouseLeave={e => { e.currentTarget.style.color = '#7A7570' }}
+                >
+                  {s}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* contact */}
+          <div>
+            <div style={{
+              fontFamily: 'Space Mono, monospace',
+              fontSize: 8,
+              letterSpacing: '0.25em',
+              textTransform: 'uppercase',
+              color: '#E63329',
+              marginBottom: 24,
+            }}>
+              CONTACT
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              {[
+                { label: 'TEL',     val: '+40-751600001',         href: 'tel:+40751600001' },
+                { label: 'EMAIL',   val: 'kikilandauto@gmail.com', href: 'mailto:kikilandauto@gmail.com' },
+                { label: 'LOC',     val: 'Iasi, Romania',          href: null },
+                { label: 'PROGRAM', val: 'LUN-VIN 8:30-17:00',    href: null },
+                { label: 'WEB',     val: 'www.kikiland.ro',        href: 'http://www.kikiland.ro' },
+              ].map(({ label, val, href }) => (
+                <div key={label}>
+                  <div style={{
+                    fontFamily: 'Space Mono, monospace',
+                    fontSize: 7,
+                    letterSpacing: '0.2em',
+                    color: '#7A7570',
+                    marginBottom: 4,
+                    textTransform: 'uppercase',
+                  }}>
+                    {label}
+                  </div>
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      style={{
+                        fontFamily: 'Space Grotesk, sans-serif',
+                        fontSize: 12,
+                        color: '#C4B49A',
+                        textDecoration: 'none',
+                        transition: 'color 150ms',
+                        wordBreak: 'break-all',
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.color = '#FFFFFF' }}
+                      onMouseLeave={e => { e.currentTarget.style.color = '#C4B49A' }}
+                    >
+                      {val}
+                    </a>
+                  ) : (
+                    <span style={{
+                      fontFamily: 'Space Grotesk, sans-serif',
+                      fontSize: 12,
+                      color: '#C4B49A',
+                    }}>
+                      {val}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div
-          className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4"
-          style={{ borderTop: '1px solid #1e1e1e' }}
-        >
-          <p className="text-gray-700 text-xs">
-            &copy; {new Date().getFullYear()} KIKI LAND AUTO. Toate drepturile rezervate.
-          </p>
-          <p className="text-gray-700 text-xs">
-            Service auto multimarca — Iasi, Romania
-          </p>
+        {/* bottom bar */}
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '24px 0',
+        }}>
+          <span style={{
+            fontFamily: 'Space Mono, monospace',
+            fontSize: 10,
+            color: '#7A7570',
+            letterSpacing: '0.1em',
+          }}>
+            &copy; {new Date().getFullYear()} KIKI LAND AUTO — IASI, ROMANIA
+          </span>
+          <span style={{
+            fontFamily: 'Space Mono, monospace',
+            fontSize: 10,
+            color: '#7A7570',
+            letterSpacing: '0.1em',
+          }}>
+            SERVICE AUTO MULTIMARCA
+          </span>
         </div>
       </div>
     </footer>
