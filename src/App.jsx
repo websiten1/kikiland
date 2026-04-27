@@ -7,10 +7,12 @@ import Partners from './components/Partners'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import OwnerModal from './components/OwnerModal'
 
 export default function App() {
   return (
     <>
+      <OwnerModal />
       <Navbar />
       <main>
         <Hero />

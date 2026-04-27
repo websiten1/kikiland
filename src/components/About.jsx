@@ -32,9 +32,6 @@ export default function About() {
       style={{ background: '#F5F2EE', position: 'relative', overflow: 'hidden' }}
       className="section-pad"
     >
-      {/* construction lines */}
-      <div className="construction-line" style={{ top: 0, bottom: 0, left: '33.333%', width: '0.5px' }} />
-      <div className="construction-line" style={{ top: 0, bottom: 0, left: '66.666%', width: '0.5px' }} />
 
       <div className="wrap">
         <motion.div

@@ -128,8 +128,6 @@ export default function Testimonials() {
       style={{ background: '#F5F2EE', position: 'relative', overflow: 'hidden' }}
       className="section-pad"
     >
-      <div className="construction-line" style={{ top: 0, bottom: 0, left: '33.333%', width: '0.5px' }} />
-      <div className="construction-line" style={{ top: 0, bottom: 0, left: '66.666%', width: '0.5px' }} />
 
       <div className="wrap">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 64 }}>

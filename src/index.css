@@ -194,8 +194,9 @@
 
   .construction-line {
     position: absolute;
-    background: #E8E2D9;
+    background: transparent;
     pointer-events: none;
+    display: none;
   }
 }
 

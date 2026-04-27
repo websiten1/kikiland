@@ -75,8 +75,6 @@ export default function Contact() {
       style={{ background: '#FFFFFF', position: 'relative', overflow: 'hidden' }}
       className="section-pad"
     >
-      <div className="construction-line" style={{ top: '40%', left: 0, right: 0, height: '0.5px' }} />
-      <div className="construction-line" style={{ top: 0, bottom: 0, left: '50%', width: '0.5px' }} />
 
       <div className="wrap">
         <motion.div

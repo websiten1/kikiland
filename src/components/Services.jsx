@@ -127,8 +127,6 @@ export default function Services() {
       style={{ background: '#FFFFFF', position: 'relative', overflow: 'hidden' }}
       className="section-pad"
     >
-      <div className="construction-line" style={{ top: '50%', left: 0, right: 0, height: '0.5px' }} />
-
       <div className="wrap">
         <div className="services-header-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0, marginBottom: 72, alignItems: 'end' }}>
           <motion.div

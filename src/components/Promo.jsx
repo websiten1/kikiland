@@ -69,8 +69,6 @@ export default function Promo() {
         15
       </span>
 
-      <div className="construction-line" style={{ top: '50%', left: 0, right: 0, height: '0.5px' }} />
-
       <div className="wrap">
         <div className="promo-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 80, alignItems: 'center' }}>
           <motion.div
