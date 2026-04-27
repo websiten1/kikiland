@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 
 const links = [
   { label: 'HOME',     href: '#acasa' },
@@ -18,156 +18,108 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', fn)
   }, [])
 
+  useEffect(() => {
+    if (open) document.body.style.overflow = 'hidden'
+    else document.body.style.overflow = ''
+    return () => { document.body.style.overflow = '' }
+  }, [open])
+
   return (
     <>
       <motion.header
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
+        className="nav-header"
         style={{
           position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 50,
+          top: 0, left: 0, right: 0,
+          zIndex: 100,
           background: '#FFFFFF',
           borderBottom: scrolled ? '0.5px solid #D0CBC3' : '0.5px solid transparent',
           transition: 'border-color 300ms',
         }}
       >
-        <div className="wrap px-6 md:px-12 lg:px-20">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', height: 72 }}>
-            <a href="#acasa" style={{ textDecoration: 'none' }}>
-              <span style={{
-                fontFamily: 'Space Grotesk, sans-serif',
-                fontSize: 20,
-                fontWeight: 700,
-                color: '#111111',
-                letterSpacing: '-0.02em',
-                textTransform: 'uppercase',
-              }}>
-                KIKI LAND AUTO
-              </span>
-            </a>
+        <div className="nav-inner">
+          <a href="#acasa" className="nav-logo" onClick={() => setOpen(false)}>
+            KIKI LAND AUTO
+          </a>
 
-            <nav className="hidden md:flex items-center gap-10">
-              {links.map(l => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  style={{
-                    fontFamily: 'Space Grotesk, sans-serif',
-                    fontSize: 12,
-                    fontWeight: 500,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                    color: '#111111',
-                    textDecoration: 'none',
-                    position: 'relative',
-                    paddingBottom: 2,
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = '#E63329'
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = '#111111'
-                  }}
-                >
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="hidden md:flex justify-end">
-              <a href="#contact" className="btn-red" style={{ fontSize: 11 }}>
-                CONTACT
+          <nav className="nav-links">
+            {links.map(l => (
+              <a key={l.href} href={l.href} className="nav-link">
+                {l.label}
               </a>
-            </div>
+            ))}
+          </nav>
 
-            <div className="md:hidden flex justify-end">
-              <button
-                onClick={() => setOpen(!open)}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 5,
-                  padding: 4,
-                }}
-                aria-label="Menu"
-              >
-                <span style={{
-                  display: 'block', width: 22, height: '0.5px',
-                  background: '#111111',
-                  transform: open ? 'rotate(45deg) translateY(4px)' : 'none',
-                  transition: 'transform 200ms',
-                }} />
-                <span style={{
-                  display: 'block', width: 22, height: '0.5px',
-                  background: '#111111',
-                  opacity: open ? 0 : 1,
-                  transition: 'opacity 200ms',
-                }} />
-                <span style={{
-                  display: 'block', width: 22, height: '0.5px',
-                  background: '#111111',
-                  transform: open ? 'rotate(-45deg) translateY(-4px)' : 'none',
-                  transition: 'transform 200ms',
-                }} />
-              </button>
-            </div>
+          <div className="nav-actions">
+            <a href="#contact" className="nav-cta btn-red">
+              CONTACT
+            </a>
           </div>
+
+          <button
+            className="nav-burger"
+            onClick={() => setOpen(v => !v)}
+            aria-label={open ? 'Închide meniu' : 'Deschide meniu'}
+            aria-expanded={open}
+          >
+            <span className={`burger-line ${open ? 'burger-top-open' : ''}`} />
+            <span className={`burger-line ${open ? 'burger-mid-open' : ''}`} />
+            <span className={`burger-line ${open ? 'burger-bot-open' : ''}`} />
+          </button>
         </div>
       </motion.header>
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            style={{
-              position: 'fixed',
-              top: 72,
-              left: 0,
-              right: 0,
-              zIndex: 49,
-              background: '#FFFFFF',
-              borderBottom: '0.5px solid #D0CBC3',
-              padding: '24px 24px',
-            }}
+            key="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="mobile-menu"
           >
-            {links.map((l, i) => (
-              <motion.a
-                key={l.href}
-                href={l.href}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: i * 0.04 }}
-                onClick={() => setOpen(false)}
-                style={{
-                  display: 'block',
-                  fontFamily: 'Space Grotesk, sans-serif',
-                  fontSize: 14,
-                  fontWeight: 600,
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
-                  color: '#111111',
-                  textDecoration: 'none',
-                  padding: '14px 0',
-                  borderBottom: '0.5px solid #E8E2D9',
-                }}
-              >
-                {l.label}
-              </motion.a>
-            ))}
-            <div style={{ paddingTop: 20 }}>
-              <a href="#contact" className="btn-red" onClick={() => setOpen(false)}>
-                CONTACT
-              </a>
+            <div className="mobile-menu-inner">
+              <div className="mobile-menu-top">
+                <span className="nav-logo" style={{ color: '#FFFFFF' }}>KIKI LAND AUTO</span>
+                <button
+                  className="mobile-close"
+                  onClick={() => setOpen(false)}
+                  aria-label="Închide"
+                >
+                  ×
+                </button>
+              </div>
+
+              <nav className="mobile-nav">
+                {links.map((l, i) => (
+                  <motion.a
+                    key={l.href}
+                    href={l.href}
+                    className="mobile-nav-link"
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06, duration: 0.2 }}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className="mobile-nav-num">0{i + 1}</span>
+                    {l.label}
+                  </motion.a>
+                ))}
+              </nav>
+
+              <div className="mobile-menu-footer">
+                <a href="#contact" className="btn-red" style={{ width: '100%', justifyContent: 'center' }} onClick={() => setOpen(false)}>
+                  SOLICITĂ OFERTĂ
+                </a>
+                <div className="mobile-contact-info">
+                  <a href="tel:+40751600001" className="mobile-tel">+40-751600001</a>
+                  <span className="mobile-hours">LUN-VIN 8:30–17:00</span>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

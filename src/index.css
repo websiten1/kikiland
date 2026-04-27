@@ -304,10 +304,6 @@
     padding: 48px 24px 0 !important;
   }
 
-  /* Hero font */
-  .hero-title {
-    font-size: clamp(44px, 14vw, 80px) !important;
-  }
 }
 
 @media (max-width: 600px) {
